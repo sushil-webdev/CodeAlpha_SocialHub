@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+
+<h1>Welcome to SocialHub 🎉</h1>
+
+<h2 id="name"></h2>
+
+<h3 id="email"></h3>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+if(!token){
+    window.location.href="login.html";
+}
+
+fetch("http://localhost:5000/api/auth/profile",{
+
+    headers:{
+        Authorization:"Bearer "+token
+    }
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+    document.getElementById("name").innerText=data.user.fullName;
+    document.getElementById("email").innerText=data.user.email;
+
+});
+
+function logout(){
+
+    localStorage.removeItem("token");
+
+    window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>
